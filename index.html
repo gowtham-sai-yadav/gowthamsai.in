@@ -67,7 +67,8 @@
           Right now I'm an AI research engineer at LH2 AI&nbsp;Labs. Frontier AI labs buy benchmark
           and RL tasks to train and evaluate their coding agents, and I build the pipelines that
           produce them at scale: <strong>250+ Terminal-Bench tasks</strong> so far, plus SWE-bench
-          Pro, DeepSWE, and SWE-sweep tasks. Before that I built RL environments at Scaler AI&nbsp;Labs for
+          Pro, DeepSWE, and SWE-sweep tasks. I'm also client-facing: I work out requirements with
+          the clients' engineering teams and hand the finished work over to them. Before that I built RL environments at Scaler AI&nbsp;Labs for
           frontier-lab clients including OpenAI, xAI, and Meta, and owned a fintech CRM at Wealthy
           behind ₹4,000&nbsp;Cr in assets. On my own time I debug the LLM stack in public, with
           <strong>five merged pull requests across HuggingFace, EleutherAI, and Unsloth</strong>,
@@ -98,10 +99,11 @@
               can use.
             </p>
             <ul class="entry__notes">
-              <li>Built end-to-end task-generation pipelines in four formats: <strong>Terminal-Bench</strong>, <strong>SWE-bench Pro</strong>, <strong>DeepSWE</strong>, and <strong>SWE-sweep</strong>. They moved task creation from hand-built one-offs to something that runs at scale, and have produced <strong>250+ Terminal-Bench tasks</strong> so far.</li>
+              <li>Built end-to-end task-generation pipelines in four formats: <strong>Terminal-Bench</strong>, <strong>SWE-bench Pro</strong>, <strong>DeepSWE</strong>, and <strong>SWE-sweep</strong>. They moved task creation from hand-built one-offs to something that runs at scale, and have produced <strong>250+ Terminal-Bench tasks</strong> so far. Most recently I started one for 3D CAD models, a kind of task beyond code, which checks each part's build history so only genuine engineering work becomes a task.</li>
               <li>Turned private repositories into locked-down, reproducible evaluation environments, so codebases that could not be used before became sellable tasks. The hardest one depended on a package that only existed on a private registry; I rebuilt it from the source tag and vendored it, then proved it with a clean install of <strong>822 packages</strong> and a type check that exits clean.</li>
-              <li>A task a model can game is worthless to the lab buying it, so I hardened tasks against cheating. I caught a model "passing" by abusing an open sandbox control port, and found a shortcut hidden in a template shared by about 20 tasks. Every task now clears an automatic quality gate before it ships.</li>
-              <li>I also turned what I found into decisions for the team: I wrote the task pitch documents and the platform-issue reports my lead used, alongside <strong>42 merged pull requests</strong> across the team's pipeline and evaluation repositories in my first three months.</li>
+              <li>A task a model can game is worthless to the lab buying it, so I hardened tasks against cheating. I caught a model "passing" by abusing an open sandbox control port, and found a shortcut hidden in a template shared by about 20 tasks. Tasks now go through an automatic quality gate before they ship, and I took one batch of 41 from none passing to 40.</li>
+              <li>I'm the client-facing engineer on two client accounts, one of them a frontier AI lab. I work through requirements and issues directly with their engineering teams and hand the deliverables over to them, which keeps what we build matched to what they will actually buy.</li>
+              <li>I also turned what I found into decisions for the team: I wrote the task pitch documents and the platform-issue reports my lead used, alongside <strong>50+ merged pull requests</strong> across the team's pipeline and evaluation repositories in my first three months. When every quality check on our evaluation platform suddenly failed, I traced it to a model gateway cutting outputs off at 512 tokens and shipped the fix.</li>
             </ul>
             <p class="entry__foot">
               <span class="entry__tech">Python · Docker · Daytona sandboxes · AWS · Claude Code · Codex</span>
