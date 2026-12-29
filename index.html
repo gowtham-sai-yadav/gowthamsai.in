@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gowtham Sai G</title>
-  <meta name="description" content="Gowtham Sai G — AI research engineer at LH2 AI Labs, building pipelines that turn real codebases into Terminal-Bench, SWE-bench Pro, DeepSWE, and SWE-sweep tasks for AI coding agents. Five merged pull requests across HuggingFace, EleutherAI, and Unsloth." />
+  <meta name="description" content="Gowtham Sai G — AI research engineer at LH2 AI Labs, building pipelines that turn real codebases into Terminal-Bench, SWE-bench Pro, DeepSWE, and SWE-sweep tasks for AI coding agents. Six merged pull requests across HuggingFace, EleutherAI, and Unsloth." />
   <meta name="author" content="Gowtham Sai G" />
   <meta name="color-scheme" content="dark light" />
 
@@ -67,12 +67,12 @@
           Right now I'm an AI research engineer at LH2 AI&nbsp;Labs. Frontier AI labs buy benchmark
           and RL tasks to train and evaluate their coding agents, and I build the pipelines that
           produce them at scale: <strong>250+ Terminal-Bench tasks</strong> so far, plus SWE-bench
-          Pro, DeepSWE, and SWE-sweep tasks. I'm also client-facing: I work out requirements with
-          the clients' engineering teams and hand the finished work over to them. Before that I built RL environments at Scaler AI&nbsp;Labs for
-          frontier-lab clients including OpenAI, xAI, and Meta, and owned a fintech CRM at Wealthy
-          behind ₹4,000&nbsp;Cr in assets. On my own time I debug the LLM stack in public, with
-          <strong>five merged pull requests across HuggingFace, EleutherAI, and Unsloth</strong>,
-          and I write systems software from scratch because that is how I actually learn it.
+          Pro, DeepSWE, SWE-sweep, and lately 3D CAD data. I work directly with the clients'
+          engineering teams on what they need. Before that I built RL environments at Scaler
+          AI&nbsp;Labs for frontier-lab clients including OpenAI, xAI, and Meta, and owned a fintech CRM at Wealthy behind ₹4,000&nbsp;Cr in assets. On my own
+          time I debug the LLM training stack in public, with <strong>six merged pull requests across
+          HuggingFace, EleutherAI, and Unsloth</strong>, and I write systems software from scratch
+          because that is how I actually learn it.
         </p>
         <div class="lede__cta reveal">
           <a class="link" href="#work">See the work</a>
@@ -94,19 +94,18 @@
             <p class="entry__role">AI Research Engineer · full-time</p>
             <p class="entry__lead">
               Frontier AI labs buy benchmark and RL tasks to train and evaluate their coding agents,
-              and those deals hinge on two things: volume and quality. I build the pipelines that
-              deliver both, end to end, from a raw codebase to a containerised, graded task a lab
-              can use.
+              and those deals hinge on volume and quality. I build the pipelines that deliver both,
+              and the checks that stop a model from gaming them.
             </p>
             <ul class="entry__notes">
-              <li>Built end-to-end task-generation pipelines in four formats: <strong>Terminal-Bench</strong>, <strong>SWE-bench Pro</strong>, <strong>DeepSWE</strong>, and <strong>SWE-sweep</strong>. They moved task creation from hand-built one-offs to something that runs at scale, and have produced <strong>250+ Terminal-Bench tasks</strong> so far. Most recently I started one for 3D CAD models, a kind of task beyond code, which checks each part's build history so only genuine engineering work becomes a task.</li>
-              <li>Turned private repositories into locked-down, reproducible evaluation environments, so codebases that could not be used before became sellable tasks. The hardest one depended on a package that only existed on a private registry; I rebuilt it from the source tag and vendored it, then proved it with a clean install of <strong>822 packages</strong> and a type check that exits clean.</li>
-              <li>A task a model can game is worthless to the lab buying it, so I hardened tasks against cheating. I caught a model "passing" by abusing an open sandbox control port, and found a shortcut hidden in a template shared by about 20 tasks. Tasks now go through an automatic quality gate before they ship, and I took one batch of 41 from none passing to 40.</li>
-              <li>I'm the client-facing engineer on two client accounts, one of them a frontier AI lab. I work through requirements and issues directly with their engineering teams and hand the deliverables over to them, which keeps what we build matched to what they will actually buy.</li>
-              <li>I also turned what I found into decisions for the team: I wrote the task pitch documents and the platform-issue reports my lead used, alongside <strong>50+ merged pull requests</strong> across the team's pipeline and evaluation repositories in my first three months. When every quality check on our evaluation platform suddenly failed, I traced it to a model gateway cutting outputs off at 512 tokens and shipped the fix.</li>
+              <li>Built end-to-end task-generation pipelines in four formats: <strong>Terminal-Bench</strong>, <strong>SWE-bench Pro</strong>, <strong>DeepSWE</strong>, and <strong>SWE-sweep</strong>, moving task creation from hand-built one-offs to <strong>250+ Terminal-Bench tasks</strong>. I also maintain the evaluation platform's quality gates: Pre-QA before any model runs (the reference solution must pass, an empty one must fail) and Post-QA after (fairness, difficulty, infrastructure faults).</li>
+              <li>A task a model can game is worthless to the lab buying it. I shipped the <strong>Terminal-Bench 4.1</strong> quality gates with tamper tests, caught a model "passing" through an open sandbox control port, and patched a grader <strong>symlink exploit</strong> that let an empty solution score full marks on about 20 tasks. One batch went from <strong>0 of 23</strong> passing the gate to <strong>40 of 41</strong>.</li>
+              <li>Turned private repositories into sandboxed, reproducible environments for <strong>long-horizon tasks that current frontier models fail</strong>. One depended on a package that only existed on a private registry; I rebuilt it from the source tag and proved it with a clean install of <strong>822 packages</strong>.</li>
+              <li>Took the same idea beyond code: a durable pipeline (DBOS on Postgres, Windows extraction lanes, Linux workers) that turns 3D CAD files into build histories, code, and renders, and has processed <strong>hundreds of thousands of parts</strong>. Coding agents repair the converter themselves: an agent patches it, a test gate decides, and the fix ships and re-runs the parts it failed on. I cut each extractor's start-up from <strong>85 to 104 seconds to about 2</strong> and the repair gate from <strong>6 to 13 hours to 11 minutes</strong>.</li>
+              <li>I work directly with two clients' engineering teams, one of them a frontier AI lab: scoping requirements, resolving issues, and handing over deliverables. Along the way I wrote the task pitches and platform-issue reports and merged <strong>80+ pull requests</strong>, including the fix for an outage where every quality check failed because a model gateway had started cutting outputs off at 512 tokens.</li>
             </ul>
             <p class="entry__foot">
-              <span class="entry__tech">Python · Docker · Daytona sandboxes · AWS · Claude Code · Codex</span>
+              <span class="entry__tech">Python · Docker · Daytona sandboxes · AWS · Postgres / DBOS · Claude Code · Codex</span>
             </p>
           </div>
         </article>
@@ -121,8 +120,9 @@
               frontier-lab clients paid for, on their deadlines.
             </p>
             <ul class="entry__notes">
-              <li>Delivered <strong>5 LLM agent environments</strong> (Shopify Admin, HelloSign, Asana MCP, Hootsuite, MS Excel). I drove the requirement calls myself to turn vague briefs into scoped specs, then hit hard external deadlines. <strong>Asana MCP validated at a perfect 1.0 across 52 tasks</strong>; HelloSign cleared client QA at <strong>92.94%</strong>.</li>
-              <li>Built <strong>Pulse</strong>, a production LLM extraction pipeline (desktop agent → S3 → Celery/Redis → LLM → ClickHouse) live for a <strong>20,000-user</strong> org. On client request I re-cut daily roll-ups to hourly and shipped per-org system prompts, so their team could tune extraction without a code change.</li>
+              <li>Delivered <strong>5 LLM agent environments</strong> (Shopify Admin, HelloSign, Asana MCP, Hootsuite, MS Excel). I drove the requirement calls myself to turn vague briefs into scoped specs, then hit hard external deadlines. Owned Shopify's Settings module in four days with the <strong>lowest QA bug count</strong>; HelloSign cleared client QA at <strong>92.94%</strong>.</li>
+              <li>Built the <strong>Asana MCP server</strong> with exact tool parity, down to error messages and input and output schemas, validated at a <strong>perfect 1.0 across 52 tasks</strong>. Acting lead on Hootsuite's first phase: scoped and split the modules, ran PR reviews, and mentored two new joiners.</li>
+              <li>Built <strong>Pulse</strong>, a production LLM extraction pipeline (desktop agent → S3 → Celery/Redis → LLM → ClickHouse) live for a <strong>20,000-user</strong> org. I wrote the Rust/Tauri agent's upload path: batched uploads from its SQLite store to S3 presigned URLs, telling an expired link apart from a real 403, and no duplicate upload when only the final call fails. On client request I re-cut daily roll-ups to hourly and shipped per-org system prompts.</li>
               <li>Cut LLM spend on that pipeline with a <strong>Hamming-distance filter</strong> that dropped near-idle frames before the model, and gated quality in CI, where Claude and Groq score every new environment on its PR.</li>
               <li>Built a distributed <strong>MCP server</strong> from scratch for multi-step tool-use workflows, plus a crawler pipeline (Playwright, Redis) generating training data at <strong>100K+ pages/day</strong>.</li>
             </ul>
@@ -159,27 +159,28 @@
         </p>
 
         <article class="entry reveal">
-          <p class="entry__margin">3 merged</p>
+          <p class="entry__margin">4 merged</p>
           <div class="entry__main">
             <h3 class="entry__org">HuggingFace TRL</h3>
             <p class="entry__lead">
-              Three merged pull requests in the library most people use to train models with
-              reinforcement learning.
+              Four merged pull requests in the library most people use to train models with
+              reinforcement learning, two of them fixing training that was silently wrong.
             </p>
             <ul class="entry__notes">
+              <li><a class="link-inline" href="https://github.com/huggingface/trl/pull/8664" target="_blank" rel="noopener">#8664</a> fixed a bug I had reported in <a class="link-inline" href="https://github.com/huggingface/trl/issues/6586" target="_blank" rel="noopener">issue #6586</a>: with sequence-level importance sampling, the KL bias correction spread one sequence-wide ratio across every token, so the gradient was not the one the docs promised. To prove the fix without sampling noise, I computed the expected gradient exactly over all 64 sequences of a toy policy. The error went from <strong>49% to 3e-16</strong>, which is floating-point zero, and token-level runs stayed bit-identical.</li>
               <li><a class="link-inline" href="https://github.com/huggingface/trl/pull/6534" target="_blank" rel="noopener">#6534</a> fixed a <strong>silent training-corruption bug</strong>: GRPO accepted a reward function returning the wrong number of rewards, so a single value was broadcast across every completion and quietly poisoned training. I filed <a class="link-inline" href="https://github.com/huggingface/trl/issues/6533" target="_blank" rel="noopener">issue #6533</a> with a reproduction and root cause, shipped the guard plus a regression test, then replicated the fix in RLOO on maintainer review.</li>
               <li><a class="link-inline" href="https://github.com/huggingface/trl/pull/6503" target="_blank" rel="noopener">#6503</a> turned on the importance-sampling-corrected KL gradient by default. A maintainer pushed back, so I reproduced their script, found my own "this is a no-op" claim was wrong (it moves the gradient about <strong>21%</strong> on-policy), said so, and the change was approved.</li>
               <li><a class="link-inline" href="https://github.com/huggingface/trl/pull/6477" target="_blank" rel="noopener">#6477</a> completed the <code>GRPOConfig.loss_type</code> documentation across all eight loss types.</li>
             </ul>
             <p class="entry__foot">
-              <span class="entry__tech">Python · TRL · GRPO</span>
+              <span class="entry__tech">Python · PyTorch · TRL · GRPO</span>
               <a class="link" href="https://github.com/huggingface/trl/pulls?q=is%3Apr+author%3Agowtham-sai-yadav" target="_blank" rel="noopener">All PRs</a>
             </p>
           </div>
         </article>
 
         <article class="entry reveal">
-          <p class="entry__margin">28 stars</p>
+          <p class="entry__margin">29 stars</p>
           <div class="entry__main">
             <h3 class="entry__org">entangle</h3>
             <p class="entry__lead">
